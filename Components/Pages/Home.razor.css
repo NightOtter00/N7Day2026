@@ -1,0 +1,157 @@
+.home-page {
+    width: min(100%, 1440px);
+    margin: 0 auto;
+    padding: clamp(42px, 7vw, 88px) clamp(20px, 5vw, 72px) 72px;
+}
+
+.event-intro {
+    margin-bottom: clamp(32px, 5vw, 58px);
+}
+
+.event-heading h1 {
+    margin: 0;
+    color: #f4f4f1;
+    font-size: clamp(2.4rem, 6.2vw, 5.2rem);
+    font-weight: 850;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+}
+
+.event-heading h1 span {
+    color: #e5393f;
+}
+
+.event-heading p {
+    margin: 12px 0 0;
+    color: #b7babc;
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+    letter-spacing: 0.015em;
+}
+
+.broadcast {
+    border-top: 1px solid #494d4f;
+}
+
+.broadcast-heading {
+    min-height: 92px;
+    padding: 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.channel-label {
+    color: #b7babc;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.17em;
+}
+
+.channel-identity h2 {
+    margin: 5px 0 0;
+    color: #f4f4f1;
+    font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.open-channel {
+    min-height: 42px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #f4f4f1;
+    border: 1px solid #55595b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-decoration: none;
+    transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+.open-channel:hover {
+    color: #fff;
+    border-color: #e5393f;
+    background: #251416;
+}
+
+.link-arrow {
+    color: #f04b51;
+    font-size: 1rem;
+}
+
+.player-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid #3b3e40;
+    background: #050607;
+}
+
+.player-frame::before {
+    position: absolute;
+    z-index: 1;
+    top: -1px;
+    left: 8%;
+    width: 84px;
+    height: 3px;
+    background: #e5393f;
+    content: "";
+    pointer-events: none;
+}
+
+.player-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.player-note {
+    margin: 15px 0 0;
+    color: #b7babc;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.player-note a {
+    color: #f4f4f1;
+    text-underline-offset: 3px;
+    text-decoration-color: #e5393f;
+}
+
+@media (max-width: 520px) {
+    .home-page {
+        padding-top: 38px;
+    }
+
+    .event-heading h1 {
+        font-size: clamp(2.2rem, 10vw, 3.1rem);
+    }
+
+    .event-heading p {
+        margin-top: 8px;
+    }
+
+    .broadcast-heading {
+        min-height: 80px;
+    }
+
+    .open-channel {
+        min-height: 38px;
+        gap: 8px;
+        padding: 0 10px;
+        font-size: 0.68rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .open-channel {
+        transition: none;
+    }
+}

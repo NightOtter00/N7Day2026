@@ -1,0 +1,52 @@
+@page "/"
+@inject Microsoft.AspNetCore.Components.NavigationManager NavigationManager
+
+<PageTitle>N7 Day 2026 — Fan Project</PageTitle>
+
+<!--
+THESIS: A fan-made N7 Day broadcast deck, not a generic event landing page.
+OWN-WORLD: Graphite-black surfaces, mission-white type, and one hard signal-red slash.
+STORY: Recognize the fan project, find the Owlcat Games Twitch feed, and watch or open Twitch.
+FIRST VIEWPORT: N7 Day 2026 anchors the left; a Twitch channel action and wide 16:9 player lead below.
+FORM: Broadcast console, chosen for the single-channel homepage and its stream-first task.
+-->
+<main class="home-page" aria-labelledby="event-title">
+    <header class="event-intro">
+        <div class="event-heading">
+            <h1 id="event-title">N7 Day <span>2026</span></h1>
+            <p>A personal fan project</p>
+        </div>
+    </header>
+
+    <section class="broadcast" aria-labelledby="channel-name">
+        <div class="broadcast-heading">
+            <div class="channel-identity">
+                <span class="channel-label">TWITCH CHANNEL</span>
+                <h2 id="channel-name">Owlcat Games</h2>
+            </div>
+            <a class="open-channel" href="https://www.twitch.tv/owlcatgames" target="_blank" rel="noopener noreferrer">
+                <span>Open on Twitch</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+
+        <div class="player-frame">
+            <iframe src="@TwitchEmbedUrl"
+                    title="Owlcat Games Twitch channel"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowfullscreen
+                    scrolling="no">
+            </iframe>
+        </div>
+
+        <p class="player-note">
+            Playback not loading?
+            <a href="https://www.twitch.tv/owlcatgames" target="_blank" rel="noopener noreferrer">Watch the channel on Twitch</a>.
+        </p>
+    </section>
+</main>
+
+@code {
+    private string TwitchEmbedUrl =>
+        $"https://player.twitch.tv/?channel=owlcatgames&parent={Uri.EscapeDataString(new Uri(NavigationManager.BaseUri).Host)}&autoplay=false&muted=true";
+}
